@@ -28,3 +28,17 @@
 
 # Keystore files used for signing Android apps.
 /*.keystore
+
+*.rpyc
+*.rpymc
+*rpyb
+*.bak
+*.tmp
+errors.txt
+logs.txt
+traceback.txt
+saves/
+cache/
+.DS_Store
+Thumbs.db
+.vscode/
