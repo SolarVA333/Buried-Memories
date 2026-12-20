@@ -10,7 +10,7 @@ default items = []
 define fastfade = Fade(0.3, 0.0, 0.3, color="#000") 
 default currentroute = "neutral"
 default drawer_visited = False
-
+default paintingdestroyed = False
 # The game starts here.
 
 label start:
@@ -50,14 +50,21 @@ label beginning:
     jump bedroom
 
 label bedroom:
-    menu:
-        "Go to hallway":
-            jump hallway
-        "Inspect the painting":
-            jump painting
-        "Check the desk":
-            jump desk
-    
+    if paintingdestroyed == False:
+        menu:
+            "Go to hallway":
+                jump hallway
+            "Inspect the painting":
+                jump painting
+            "Check the desk":
+                jump desk
+    if paintingdestroyed == True:
+        menu:
+            "Go to hallway":
+                jump hallway
+            "Check the desk":
+                jump desk
+
 label painting:
     scene oceanpainting
     with fastfade
@@ -68,6 +75,29 @@ label painting:
         scene icarusbedroom
         with fastfade
         jump bedroom
+    if "knife" in items:
+        menu:
+            "Go back":
+                scene icarusbedroom
+                with fastfade
+                jump bedroom
+            "Destroy it":
+                $ availableroutes.remove("neutral")
+                $ availableroutes.remove("good")
+                $ paintingdestroyed = True
+                scene black
+                with fastfade
+                play sound "audio/paper-ripping.mp3"
+                i "I use the knife to destroy the painting."
+                scene oceanpaintingripped
+                with fastfade
+                i "..."
+                i "Serves her right."
+                scene icarusbedroom
+                with fastfade
+                jump bedroom
+
+
 
 label desk:
     scene bedroomdesk1
