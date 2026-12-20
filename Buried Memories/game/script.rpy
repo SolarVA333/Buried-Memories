@@ -8,6 +8,8 @@ define i = Character('Icarus', color="#673ab7")
 default availableroutes = ["good","bad","neutral","true"]
 default items = []
 define fastfade = Fade(0.3, 0.0, 0.3, color="#000") 
+default currentroute = "neutral"
+default drawer_visited = False
 
 # The game starts here.
 
@@ -49,8 +51,8 @@ label beginning:
 
 label bedroom:
     menu:
-        "Leave":
-            jump leave
+        "Go to hallway":
+            jump hallway
         "Inspect the painting":
             jump painting
         "Check the desk":
@@ -72,13 +74,49 @@ label desk:
     with fastfade
     i "My desk."
     i "My computer is still on."
-    menu:
-        "Check the drawer":
-            jump drawer
-        "Go back":
-            scene icarusbedroom
-            with fastfade
-            jump bedroom
+    if drawer_visited == False:
+        menu:
+            "Check the drawer":
+                jump drawer
+            "Go back":
+                scene icarusbedroom
+                with fastfade
+                jump bedroom
+    if drawer_visited == True:
+        menu:
+            "Go back":
+                scene icarusbedroom
+                with fastfade
+                jump bedroom
+
+label drawer:
+    $ drawer_visited = True
+    if "knife" not in items:
+        scene opendrawerwithknife
+        with fastfade
+        i "..."
+        menu:
+            "Take the knife":
+                jump knifeobtained
+            "Read the note":
+                jump note1
+            "Leave it":
+                jump desk
+    if "knife" in items:
+        scene opendrawernoknife
+        with fastfade
+        menu:
+            "Read the note":
+                jump note1
+            "Go back":
+                jump desk
+
+label knifeobtained:
+    $ items.append("knife")
+    scene opendrawernoknife
+    with fastfade
+    i "..."
+    jump drawer
 
 label no:
     u "..."
