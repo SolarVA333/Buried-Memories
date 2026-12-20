@@ -27,6 +27,8 @@ style gui_text:
 
 style button:
     properties gui.button_properties("button")
+    hover_sound "<volume 0.25>audio/hover.mp3"
+    activate_sound "<volume 0.25>audio/select.mp3"
 
 style button_text is gui_text:
     properties gui.text_properties("button")
@@ -225,6 +227,8 @@ style choice_vbox:
 
 style choice_button is default:
     properties gui.button_properties("choice_button")
+    hover_sound "<volume 0.25>audio/hover.mp3"
+    activate_sound "<volume 0.25>audio/select.mp3"
     
 
 style choice_button_text is default:
@@ -273,6 +277,8 @@ style quick_menu:
 
 style quick_button:
     properties gui.button_properties("quick_button")
+    hover_sound "<volume 0.25>audio/hover.mp3"
+    activate_sound "<volume 0.25>audio/select.mp3"
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
