@@ -5,7 +5,9 @@
 
 define u = Character('???', color="#673ab7")
 define i = Character('Icarus', color="#673ab7")
-default availableroutes = ["good","bad","neutral","true"]
+define a = Character('Andromeda', color="50c878")
+define sol = Character('Solar', color="02066F")
+default availableroutes = ["good","bad","true"]
 default items = []
 define fastfade = Fade(0.3, 0.0, 0.3, color="#000") 
 default currentroute = "neutral"
@@ -14,15 +16,12 @@ default paintingdestroyed = False
 # The game starts here.
 
 label start:
-    
-
     u "..."
     u "So, you found it."
     u "Even after everything between us, you still were too stubborn to let go."
     u "...fine."
     u "The truth is in your hands. Now...well, now it's your job to find it." 
     u "But this will contain some dark stuff. Are you sure you're ready?"
-
     menu:
         "Yes":
             jump yes
@@ -65,6 +64,71 @@ label bedroom:
             "Check the desk":
                 jump desk
 
+label hallway:
+    scene icarusbedhall
+    with fastfade
+    i "...?"
+    i "Someone is texting me."
+    if "good" not in availableroutes:
+        menu:
+            "Answer it":
+                $ availableroutes.remove("bad")
+                jump answer
+            "Ignore it":
+                $ availableroutes.remove("true")
+                jump bad_ending_start
+    if "good" in availableroutes:
+        menu:
+            "Answer it":
+                jump answer
+            "Ignore it":
+                $ availableroutes.remove("good")
+                jump bad_ending_start
+
+label answer:
+    i "It's from Andromeda"
+    a "'Hey Icarus! I noticed you've been distant lately, is everything ok?'"
+    if "good" not in availableroutes:
+        jump true_ending_start
+    if "good" in availableroutes:
+        menu:
+            "Lie":
+                $ availableroutes.remove("good")
+                jump true_ending_start
+            "Tell the truth":
+                $ availableroutes.remove("true")
+                jump good_ending_start
+
+label true_ending_start:
+    scene black
+    with fastfade
+    sol "That's the end of the game for now!"
+    sol "This game is still in demo stages, and I'll be adding onto it as my time allows!"
+    sol "Here's a hint: there's more than one way to go. And this game in it's full stage, while there will be a web version, will be best experienced downloaded."
+    sol "catch you soon! -The Developer"
+    pause 1.0
+    $ renpy.quit()
+
+label good_ending_start:
+    scene black
+    with fastfade
+    sol "That's the end of the game for now!"
+    sol "This game is still in demo stages, and I'll be adding onto it as my time allows!"
+    sol "Here's a hint: there's more than one way to go. And this game in it's full stage, while there will be a web version, will be best experienced downloaded."
+    sol "catch you soon! -The Developer"
+    pause 1.0
+    $ renpy.quit()
+
+label bad_ending_start:
+    scene black
+    with fastfade
+    sol "That's the end of the game for now!"
+    sol "This game is still in demo stages, and I'll be adding onto it as my time allows!"
+    sol "Here's a hint: there's more than one way to go. And this game in it's full stage, while there will be a web version, will be best experienced downloaded."
+    sol "catch you soon! -The Developer"
+    pause 1.0
+    $ renpy.quit()
+
 label painting:
     scene oceanpainting
     with fastfade
@@ -82,7 +146,6 @@ label painting:
                 with fastfade
                 jump bedroom
             "Destroy it":
-                $ availableroutes.remove("neutral")
                 $ availableroutes.remove("good")
                 $ paintingdestroyed = True
                 scene black
@@ -96,8 +159,6 @@ label painting:
                 scene icarusbedroom
                 with fastfade
                 jump bedroom
-
-
 
 label desk:
     scene bedroomdesk1
