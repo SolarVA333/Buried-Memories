@@ -202,6 +202,13 @@ label drawer:
             "Go back":
                 jump desk
 
+label note1:
+    scene black
+    sol "Sorry about that! This option isn't able to be chosen in this version of the game!"
+    sol "Check back in the next update!"
+    sol "Please enjoy the rest of the demo!"
+    jump drawer
+
 label knifeobtained:
     $ items.append("knife")
     scene opendrawernoknife
